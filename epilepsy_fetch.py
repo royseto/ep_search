@@ -350,7 +350,9 @@ def openalex_enrich(papers: list[Paper]) -> None:
         print(f"[OpenAlex] Enriched PMID batch {i // batch_size + 1}")
 
     # Batch-fetch author h-index
-    author_ids = list({p.last_author_openalex_id for p in papers if p.last_author_openalex_id})
+    author_ids = list(
+        {p.last_author_openalex_id for p in papers if p.last_author_openalex_id}
+    )
     if not author_ids:
         return
     for i in range(0, len(author_ids), batch_size):
@@ -417,7 +419,9 @@ def score_papers(papers: list[Paper]) -> None:
                     break
         paper.author_score = author_score
 
-        paper.total_score = paper.journal_score + paper.article_type_score + paper.author_score
+        paper.total_score = (
+            paper.journal_score + paper.article_type_score + paper.author_score
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -452,6 +456,9 @@ DRE_QUERY = (
 )
 
 
+# EPILEPSY_ALL_QUERY = '"Epilepsy"[MeSH Terms]'
+
+
 def main():
     parser = argparse.ArgumentParser(description="Epilepsy paper curation prototype")
     parser.add_argument(
@@ -467,6 +474,7 @@ def main():
 
     print("\n=== Epilepsy Paper Agent — Stage 1 Prototype ===")
     print("Query scope : Drug-Resistant Epilepsy (clinical, MeSH)")
+    # print("Query scope : All Epilepsy (clinical and basic science, MeSH)")
     print(f"Date window : last {args.days} days")
     print(f"Max results : {args.max}")
     print(f"Output file : {args.out}\n")
