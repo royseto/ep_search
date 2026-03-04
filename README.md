@@ -78,6 +78,27 @@ CLI entry point with `--days` (default 30), `--max` (default 200), and `--out` (
 
 ---
 
+## PubMed Query
+
+The active query (`DRE_QUERY`) targets drug-resistant epilepsy with a clinical study filter:
+
+```
+"Drug Resistant Epilepsy"[MeSH Terms]
+AND (
+    "Clinical Trial"[pt]
+    OR "Randomized Controlled Trial"[pt]
+    OR "Systematic Review"[pt]
+    OR "Meta-Analysis"[pt]
+    OR "Multicenter Study"[pt]
+    OR "Observational Study"[pt]
+    OR "Review"[pt]
+)
+```
+
+A broader alternative (`EPILEPSY_ALL_QUERY`: `"Epilepsy"[MeSH Terms]`) is defined but commented out.
+
+---
+
 ## Config
 
 Defined at the top of `epilepsy_fetch.py`:
